@@ -3,8 +3,9 @@ import type { UniqueEntityID } from '@/core/entities/unique-entity-id';
 import type { Optional } from '@/core/types/optional';
 
 export enum rewardTypes {
-	xp = 'XP',
-	goal = 'GOLD',
+	XP = 'XP',
+	GOAL = 'GOLD',
+	ITEM = 'ITEM',
 }
 export interface RewardProps {
 	type: rewardTypes;

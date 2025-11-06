@@ -14,8 +14,41 @@ model User {
   password String
 
   quests Quest[]
+  player Player?
 
   @@map("users")
+}
+
+model Player {
+  id     String @id @default(uuid())
+  userId String @unique @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  level Int     @default(1)
+  xp    Int     @default(0)
+  gold  Int     @default(0)
+  title String?
+  job   String?
+
+  hpMax      Int @default(100) @map("hp_max")
+  hp         Int @default(100)
+  mpMax      Int @default(50) @map("mp_max")
+  mp         Int @default(50)
+  staminaMax Int @default(100) @map("stamina_max")
+  stamina    Int @default(100)
+
+  strength     Int @default(0)
+  agility      Int @default(0)
+  vitality     Int @default(0)
+  intelligence Int @default(0)
+  perception   Int @default(0)
+
+  attributePoints Int @default(0) @map("attribute_points")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("players")
 }
 
 model Quest {
